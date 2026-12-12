@@ -190,7 +190,12 @@ img{display:block;max-width:100%;}
 .quote-result .k{font-family:'Spline Sans Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--steel-chrome);} 
 .quote-result .num{font-family:'Fraunces',serif;font-size:1.72rem;color:var(--white-head);} 
 .quote-result .quote-actions{margin-top:8px;} 
-.quote-summary{display:flex;flex-direction:column;gap:8px;font-size:.95rem;color:var(--steel-chrome);} 
+.quote-summary{display:flex;flex-direction:column;gap:8px;font-size:.95rem;color:var(--steel-chrome);}
+.lead-form{display:flex;flex-direction:column;gap:16px;background:#1d2530;border:1px solid rgba(198,154,53,.35);border-radius:16px;padding:22px;}
+.lead-form[hidden]{display:none;}
+.lead-title{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--white-head);}
+.lead-consent{font-size:.78rem;line-height:1.55;opacity:.8;}
+.lead-status{font-size:.92rem;color:var(--victory-gold);min-height:1.2em;} 
 .quote-summary span{display:block;} 
 .leads-panel{background:var(--core-black);border:1px solid var(--onyx);padding:22px;display:flex;flex-direction:column;gap:18px;} 
 .leads-header{display:flex;align-items:center;justify-content:space-between;gap:12px;} 
@@ -576,6 +581,14 @@ body.modal-open{overflow:hidden;}
       <form id="quote-form" class="quote-form">
         <div class="form-grid">
           <div class="form-group">
+            <label for="quoteFirstName">First name</label>
+            <input id="quoteFirstName" type="text" autocomplete="given-name" placeholder="First name">
+          </div>
+          <div class="form-group">
+            <label for="quoteLastName">Last name</label>
+            <input id="quoteLastName" type="text" autocomplete="family-name" placeholder="Last name">
+          </div>
+          <div class="form-group">
             <label for="quoteAge">Age</label>
             <input id="quoteAge" type="number" min="18" max="85" value="45">
           </div>
@@ -657,7 +670,8 @@ body.modal-open{overflow:hidden;}
           <span class="k">Estimated monthly premium</span>
           <span class="num" id="quoteResult">$0/mo</span>
           <div class="quote-actions">
-            <button class="btn btn-brass" type="button" id="getQuoteBtn">Get quote</button>
+            <button class="btn btn-brass" type="button" id="getQuoteBtn">Check quote here</button>
+            <button class="btn btn-ghost-em" type="button" id="sendQuoteBtn">Send quote to Luis</button>
           </div>
         </div>
         <div class="quote-summary">
@@ -666,6 +680,17 @@ body.modal-open{overflow:hidden;}
           <p class="quote-disclaimer">This quote is a quick educational estimate based on broad national averages, not a binding offer. Final pricing and eligibility can vary significantly by carrier guidelines, medical history, prescriptions, tobacco use, state, product structure, and underwriting class. For the most accurate quote and best available options, speak directly with a licensed insurance agent who can review your full profile and shop carrier-specific rates.</p>
         </div>
       </div>
+      <form id="leadForm" class="lead-form" hidden>
+        <p class="lead-title">Where should Luis send your quote?</p>
+        <div class="form-grid">
+          <div class="form-group"><label for="leadPhone">Phone number</label><input id="leadPhone" type="tel" autocomplete="tel" required placeholder="(210) 555-0123"></div>
+          <div class="form-group"><label for="leadEmail">Email</label><input id="leadEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+        </div>
+        <input id="leadWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">
+        <p class="lead-consent">By sending, you agree to be contacted by Luis Hernandez about this quote by phone, text, or email. Your quote details are shared with Luis only.</p>
+        <div class="quote-actions"><button class="btn btn-brass" type="submit" id="leadSubmit">Send my quote</button></div>
+        <p class="lead-status" id="leadStatus" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </div>
 </section>
@@ -845,6 +870,49 @@ body.modal-open{overflow:hidden;}
 
     tabs.forEach(tab=>tab.addEventListener('click',()=>setActiveTab(tab.dataset.type)));
     getQuoteBtn.addEventListener('click',calculateQuote);
+
+    // Paste the Google Apps Script web app URL here (see google-apps-script.gs).
+    const QUOTE_ENDPOINT='https://script.google.com/macros/s/AKfycbwFGgiGwS-bcnM51lO-gxkGrKCj9YlqhROmudeuqNZiweouni1cCIPXuo1wUyulacaucg/exec';
+    const quoteFirstName=document.getElementById('quoteFirstName');
+    const quoteLastName=document.getElementById('quoteLastName');
+    const leadForm=document.getElementById('leadForm');
+    const leadStatus=document.getElementById('leadStatus');
+    const leadSubmit=document.getElementById('leadSubmit');
+
+    document.getElementById('sendQuoteBtn').addEventListener('click',()=>{
+      if(!quoteFirstName.reportValidity()||!quoteLastName.reportValidity())return;
+      if(!quoteFirstName.value.trim()||!quoteLastName.value.trim()){leadStatus.textContent='Please enter your first and last name above.';leadForm.hidden=false;return;}
+      calculateQuote();
+      leadForm.hidden=false;
+      leadForm.scrollIntoView({behavior:'smooth',block:'nearest'});
+      document.getElementById('leadPhone').focus();
+    });
+
+    leadForm.addEventListener('submit',async(event)=>{
+      event.preventDefault();
+      if(document.getElementById('leadWebsite').value)return;
+      if(!quoteFirstName.value.trim()||!quoteLastName.value.trim()){leadStatus.textContent='Please enter your first and last name above.';return;}
+      calculateQuote();
+      const payload={
+        ...getFormData(),
+        firstName:quoteFirstName.value.trim(),
+        lastName:quoteLastName.value.trim(),
+        phone:document.getElementById('leadPhone').value.trim(),
+        email:document.getElementById('leadEmail').value.trim(),
+        quoteType:quoteTypeLabel.textContent,
+        estimate:quoteResult.textContent,
+        page:location.href,
+      };
+      if(!QUOTE_ENDPOINT){leadStatus.textContent='Quote sending is not connected yet.';return;}
+      leadSubmit.disabled=true;leadStatus.textContent='Sending...';
+      try{
+        await fetch(QUOTE_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+        leadStatus.textContent='Sent! Luis will reach out with your quote shortly.';
+        leadForm.reset();
+      }catch(err){
+        leadStatus.textContent='Something went wrong. Please call 210-439-5309.';
+      }finally{leadSubmit.disabled=false;}
+    });
 
     setActiveTab('term');
   });
