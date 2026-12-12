@@ -94,11 +94,14 @@ img{display:block;max-width:100%;}
 .image-card img{width:100%;height:auto;display:block;} 
 .image-card.crop{min-height:260px;overflow:hidden;}
 .image-card.crop img{width:100%;height:100%;object-fit:cover;} 
-.image-card-large{display:grid;} 
+.image-card-large{display:grid;}
+.photo-title{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.05;color:var(--white-head);margin-bottom:18px;}
+.photo-title em{font-style:italic;color:var(--victory-gold);} 
 .image-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;} 
 .image-stack .image-card{min-height:0;aspect-ratio:3/4;}
 .image-stack .image-card img{width:100%;height:100%;object-fit:cover;}
-.image-card-large img{height:100%;object-fit:cover;}
+.image-card-large img{height:auto;}
+@media(max-width:700px){.image-stack{grid-template-columns:1fr 1fr !important;}}
 @media(max-width:700px){.image-story-grid{grid-template-columns:1fr !important;}} 
 .image-caption{padding:20px 22px 24px;} 
 .image-caption h3{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--white-head);margin-bottom:8px;} 
@@ -134,7 +137,9 @@ img{display:block;max-width:100%;}
 .why{background:linear-gradient(180deg,#2f3a46 0%,#26313c 100%);} 
 .why-left .shead .eyebrow{color:var(--victory-gold);} 
 .why-left .shead .eyebrow::before{background:var(--victory-gold);} 
-.why-left .shead h2{color:var(--victory-gold);} 
+.why-left .shead h2{color:var(--victory-gold);}
+.why-photo{margin-top:24px;max-width:340px;border:1px solid var(--onyx);border-radius:12px;overflow:hidden;}
+.why-photo img{width:100%;display:block;} 
 .why-left .shead h2 em{color:#f3d48a;} 
 .why-item{border-top:1px solid var(--onyx);} 
 .why-item .mk{font-family:'Spline Sans Mono',monospace;font-size:.72rem;color:var(--victory-gold);} 
@@ -348,7 +353,7 @@ body.modal-open{overflow:hidden;}
 <header class="hero on-em" id="top">
   <div class="hero-grid-tex"></div>
   <div class="hero-in">
-    <span class="eyebrow intro d1">Experior Financial Group — Est. North America</span>
+    <span class="eyebrow intro d1">Experior Financial Group</span>
     <h1 class="intro d2">Protect what matters most for your <em>family and business</em>.</h1>
     <div class="hero-rule intro"></div>
     <p class="hero-sub intro d3">Backed by Experior’s national resources, I help clients and referral partners feel secure with protection that is practical, dependable, and built for real life.</p>
@@ -371,21 +376,19 @@ body.modal-open{overflow:hidden;}
   <div class="wrap">
     <div class="luis-grid">
       <div class="rv">
-        <div class="image-story-grid" style="grid-template-columns:.8fr 1.2fr;gap:14px;align-items:stretch;">
+        <h3 class="photo-title">Bullets to <em>Boardrooms</em></h3>
+        <div class="image-story-grid" style="grid-template-columns:1fr;gap:14px;align-items:start;">
           <div class="image-card image-card-large">
-            <img src="B0A1A421-CE8E-4565-BF6C-7AF8B5351BFF.jpeg" alt="Luis Hernandez, Experior Financial Group">
+            <img src="B0B9CCC1-5B5B-41E2-BEBB-600C7CED3D8E_1_105_c.jpeg" alt="A polished professional setting">
           </div>
-          <div class="image-stack" style="display:grid;gap:14px;grid-template-columns:1fr 1fr;">
+          <div class="image-stack" style="display:grid;gap:14px;grid-template-columns:repeat(3,1fr);">
             <div class="image-card">
               <img src="9113F56E-5A73-4B76-918B-FF284E8E6E3A_1_105_c.jpeg" alt="Client-focused conversation" style="object-position:85% 40%;">
             </div>
             <div class="image-card">
-              <img src="B0B9CCC1-5B5B-41E2-BEBB-600C7CED3D8E_1_105_c.jpeg" alt="A polished professional setting">
+              <img src="B0A1A421-CE8E-4565-BF6C-7AF8B5351BFF.jpeg" alt="Luis Hernandez, Experior Financial Group" style="object-position:50% 20%;">
             </div>
             <div class="image-card crop">
-              <img src="73B178F2-BF9B-4DB4-940F-FDE9E2771477_1_102_o.jpeg" alt="A calm professional moment">
-            </div>
-            <div class="image-card">
               <img src="9FA14ACF-9237-4312-8680-26225CC66375.jpeg" alt="Financial planning conversation">
             </div>
           </div>
@@ -675,6 +678,7 @@ body.modal-open{overflow:hidden;}
       <div class="why-left rv">
         <div class="shead"><span class="eyebrow">Why Clients Choose Luis</span><h2>Thoughtful guidance for <em>people and partnerships.</em></h2><p>Clients and referral partners choose Luis for clear direction, personal service, and a steady approach to planning.</p></div>
         <span class="num-big" style="font-family:'Fraunces';font-style:italic;color:var(--victory-gold);margin-top:26px;display:block;">Six reasons it feels different.</span>
+        <div class="why-photo"><img src="73B178F2-BF9B-4DB4-940F-FDE9E2771477_1_102_o.jpeg" alt="A calm professional moment"></div>
       </div>
       <div class="why-list">
         <div class="why-item rv"><span class="mk">/01</span><div><h3>Clear planning</h3><p>I break complex financial decisions down into plain language so clients and partners make confident choices.</p></div></div>
