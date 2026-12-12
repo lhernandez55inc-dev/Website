@@ -96,7 +96,10 @@ img{display:block;max-width:100%;}
 .image-card.crop img{width:100%;height:100%;object-fit:cover;} 
 .image-card-large{display:grid;} 
 .image-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;} 
-.image-stack .image-card{min-height:0;} 
+.image-stack .image-card{min-height:0;aspect-ratio:3/4;}
+.image-stack .image-card img{width:100%;height:100%;object-fit:cover;}
+.image-card-large img{height:100%;object-fit:cover;}
+@media(max-width:700px){.image-story-grid{grid-template-columns:1fr !important;}} 
 .image-caption{padding:20px 22px 24px;} 
 .image-caption h3{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--white-head);margin-bottom:8px;} 
 .image-caption p{font-size:.95rem;line-height:1.6;color:var(--steel-chrome);}
@@ -125,7 +128,7 @@ img{display:block;max-width:100%;}
 .partner-up-stat em{font-style:italic;color:var(--victory-gold);} 
 .partner-up-card h3{font-family:'Fraunces',serif;font-size:1.24rem;color:var(--white-head);margin-top:10px;} 
 .partner-up-card p{margin-top:10px;font-size:.96rem;line-height:1.68;color:var(--steel-chrome);} 
-.partner-up-cta{margin-top:24px;display:flex;justify-content:flex-start;} 
+.partner-up-cta{margin-top:24px;display:flex;justify-content:flex-start;flex-wrap:wrap;gap:14px;} 
 
 /* WHY */
 .why{background:linear-gradient(180deg,#2f3a46 0%,#26313c 100%);} 
@@ -167,8 +170,8 @@ img{display:block;max-width:100%;}
 .quote{background:#222b34;border-top:1px solid var(--onyx);} 
 .quote-tool{background:linear-gradient(180deg,#2d3844,#27313b);border:1px solid rgba(255,255,255,0.08);padding:28px;display:flex;flex-direction:column;gap:22px;box-shadow:0 20px 48px rgba(0,0,0,0.18);border-radius:18px;} 
 .quote-tabs{display:flex;gap:12px;flex-wrap:wrap;} 
-.quote-tabs .tab{border:1px solid var(--onyx);background:transparent;color:var(--steel-chrome);padding:12px 18px;border-radius:2px;cursor:pointer;transition:all .2s;} 
-.quote-tabs .tab.active{background:var(--victory-gold);color:#0A0A0A;border-color:var(--victory-gold);} 
+.quote-tabs .tab{border:1px solid var(--onyx);background:transparent;color:var(--steel-chrome);padding:12px 18px;border-radius:2px;cursor:pointer;transition:all .2s}
+.quote-tabs .tab.active{background:var(--victory-gold);color:#0A0A0A;border-color:var(--victory-gold)} 
 .quote-form{display:flex;flex-direction:column;gap:22px;} 
 .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;} 
 .form-group{display:flex;flex-direction:column;gap:10px;} 
@@ -197,8 +200,8 @@ img{display:block;max-width:100%;}
 
 /* FOOTER */
 footer{background:#1d252d;border-top:2px solid var(--victory-gold);} 
-.foot-brand b{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;color:var(--white-head);} 
-.foot-brand small{font-family:'Spline Sans Mono',monospace;font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--steel-chrome);} 
+.foot-brand b{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;color:var(--victory-gold);} 
+.foot-brand small{margin-left:18px;font-family:'Spline Sans Mono',monospace;font-size:.58rem;letter-spacing:.32em;text-transform:uppercase;color:var(--steel-chrome);} 
 .foot-col h4{font-family:'Spline Sans Mono',monospace;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--steel-chrome);} 
 .foot-col a{font-size:.9rem;color:var(--steel-chrome);text-decoration:none;padding:6px 0;transition:color .2s;} 
 .foot-col a:hover{color:var(--victory-gold);} 
@@ -247,7 +250,7 @@ footer{background:#1d252d;border-top:2px solid var(--victory-gold);}
 .partner-card-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;border-radius:999px;border:1px solid rgba(212,175,55,0.24);background:rgba(212,175,55,0.12);color:var(--victory-gold);font-family:'Spline Sans Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .2s,border-color .2s,transform .2s;} 
 .partner-card-link:hover{background:rgba(212,175,55,0.2);border-color:rgba(212,175,55,0.34);transform:translateY(-1px);} 
 .why-grid{grid-template-columns:0.95fr 1.05fr;align-items:start;}
-.luis-grid{grid-template-columns:0.9fr 1.1fr;align-items:center;gap:56px;}
+.luis-grid{grid-template-columns:1.25fr .95fr;align-items:center;gap:48px;}
 .cgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
 .foot-in{max-width:1180px;margin:0 auto;padding:30px 32px 34px;}
 .foot-top{grid-template-columns:1.1fr .6fr .6fr;align-items:start;gap:28px;}
@@ -258,6 +261,70 @@ footer{background:#1d252d;border-top:2px solid var(--victory-gold);}
 /* RESPONSIVE */
 @media(max-width:980px){ .nav-links li.lk{display:none;} .about-grid{grid-template-columns:1fr;} .pgrid{grid-template-columns:1fr 1fr;} .partner-up-grid{grid-template-columns:1fr;} .why-grid{grid-template-columns:1fr;} .luis-grid{grid-template-columns:1fr;} .luis-photo{max-width:380px;} .cgrid{grid-template-columns:1fr 1fr;} .quote-grid{grid-template-columns:1fr;} .quote-result-panel{grid-template-columns:1fr;} .foot-top{grid-template-columns:1fr 1fr;} .foot-brand{grid-column:span 2;}} 
 @media(max-width:600px){ .wrap,.nav-in,.hero-in,.foot-in,.partner-up-in{padding-left:22px;padding-right:22px;} .nav-btn{padding:11px 15px;font-size:.76rem;} .stats-in{grid-template-columns:1fr;padding-left:22px;padding-right:22px;} .stat{border-left:none;border-top:1px solid var(--onyx);} .pgrid{grid-template-columns:1fr;} .cgrid{grid-template-columns:1fr;} .quote-card{padding:24px;} .quote-result{max-width:none;} .foot-top{grid-template-columns:1fr;} .foot-brand{grid-column:span 1;} .foot-contact-row{flex-direction:column;} .foot-bottom{flex-direction:column;}} 
+
+/* ---- Insurance explainer, readiness stats, FI calculator ---- */
+:root{--gold2:#f3d48a;}
+.insurance{background:#222b34;border-top:1px solid var(--onyx);}
+.insurancegrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start;}
+.insuranceintro .eyebrow{font-family:'Spline Sans Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--victory-gold);}
+.insuranceintro h2,.readiness-head h2,.calc-head h2{font-family:'Fraunces',serif;font-weight:500;color:var(--white-head);font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.12;margin:12px 0 16px;}
+.insuranceintro p,.readiness-head>p,.calc-head>p{color:var(--steel-chrome);line-height:1.7;}
+.insuranceintro .btn{margin:22px 0 14px;}
+.insuranceintro .note{font-size:.85rem;color:var(--steel-chrome);opacity:.8;}
+.insurance .products{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:none;padding:0;}
+.product{margin:0;}
+.pbtn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;color:var(--white-head);font:inherit;background:linear-gradient(180deg,#303b47,#28323d);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px 18px;transition:border-color .25s,transform .2s,background .25s;}
+.pbtn:hover,.pbtn:focus-visible{border-color:rgba(198,154,53,.5);transform:translateY(-2px);background:linear-gradient(180deg,#364251,#2d3844);outline:none;}
+.pbtn .num{font-family:'Spline Sans Mono',monospace;font-size:.72rem;color:var(--victory-gold);}
+.pbtn .ptitle{flex:1;font-family:'Fraunces',serif;font-size:1.08rem;}
+.pbtn .plus{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--victory-gold);}
+.solution-modal{width:min(640px,calc(100vw - 32px));max-height:86vh;overflow:auto;padding:0;border:1px solid rgba(198,154,53,.4);border-radius:16px;background:#26313c;color:var(--white-head);box-shadow:0 30px 80px rgba(0,0,0,.5);}
+.solution-modal::backdrop{background:rgba(12,17,23,.72);backdrop-filter:blur(3px);}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 28px 14px;border-bottom:1px solid var(--onyx);}
+.modal-kicker{font-family:'Spline Sans Mono',monospace;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--victory-gold);margin:0 0 6px;}
+.modal-head h3{margin:0;font-family:'Fraunces',serif;font-weight:500;font-size:1.6rem;}
+.modal-close{background:none;border:1px solid var(--onyx);color:var(--steel-chrome);width:38px;height:38px;border-radius:50%;font-size:1.4rem;line-height:1;cursor:pointer;}
+.modal-close:hover{border-color:var(--victory-gold);color:var(--victory-gold);}
+.modal-body{padding:20px 28px 28px;color:var(--steel-chrome);line-height:1.7;}
+.modal-lead{color:var(--white-head);font-size:1.08rem;}
+.modal-note{font-size:.82rem;border-left:2px solid var(--victory-gold);padding-left:12px;opacity:.85;}
+body.modal-open{overflow:hidden;}
+.readiness{background:#1f2832;border-top:1px solid var(--onyx);}
+.readiness-head,.calc-head{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:36px;}
+.readiness-head .eyebrow,.calc-head .eyebrow{font-family:'Spline Sans Mono',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--victory-gold);margin:0;}
+.stat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start;}
+.stat-card{padding:18px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:linear-gradient(180deg,#2d3844,#27313b);transition:.25s;}
+.stat-card:hover{transform:translateY(-3px);border-color:rgba(198,154,53,.5);}
+.stat-card:focus-visible{outline:2px solid var(--victory-gold);outline-offset:2px;}
+.stat-card strong{display:block;color:var(--victory-gold);font:600 2.1rem/1 'Fraunces',serif;margin-bottom:10px;}
+.stat-card h3{margin:0 0 8px;font:500 .98rem/1.3 'Fraunces',serif;color:var(--white-head);}
+.stat-card p{margin:0;color:var(--steel-chrome);font-size:.8rem;line-height:1.55;}
+.source-note{margin-top:22px;font-size:.78rem;color:var(--steel-chrome);opacity:.75;line-height:1.6;}
+.source-note a{color:var(--victory-gold);}
+.calculator{background:#222b34;border-top:1px solid var(--onyx);}
+.calc-shell{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:22px;align-items:start;}
+.calc-form,.calc-results{background:linear-gradient(180deg,#2d3844,#27313b);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:28px;box-shadow:0 20px 48px rgba(0,0,0,.18);}
+.calc-fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.calc-field{display:flex;flex-direction:column;gap:8px;}
+.calc-field label{font-family:'Spline Sans Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--steel-chrome);}
+.calc-input{display:flex;align-items:center;background:#1e2630;border:1px solid var(--onyx);border-radius:8px;padding:0 14px;}
+.calc-input:focus-within{border-color:var(--victory-gold);}
+.calc-input span{color:var(--steel-chrome);}
+.calc-input input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--white-head);font:inherit;padding:13px 6px;}
+.calc-input.suffix input{text-align:right;}
+.calc-check{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;color:var(--steel-chrome);font-size:.88rem;line-height:1.5;}
+.calc-check input{accent-color:var(--victory-gold);margin-top:3px;}
+.result-kicker{font-family:'Spline Sans Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--victory-gold);margin:0 0 14px;}
+.result-card{background:#1d2530;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:flex;flex-direction:column;gap:6px;}
+.result-card span{font-size:.78rem;color:var(--steel-chrome);}
+.result-card strong{font:600 1.9rem/1.1 'Fraunces',serif;color:var(--white-head);}
+.progress-track{height:8px;border-radius:99px;background:#11171e;overflow:hidden;margin-top:6px;}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--victory-gold),var(--gold2));transition:width .4s;}
+.plan-list{margin:14px 0 20px;padding-left:18px;color:var(--steel-chrome);font-size:.9rem;line-height:1.7;}
+.calc-disclaimer{margin:16px 0 0;font-size:.74rem;line-height:1.6;color:var(--steel-chrome);opacity:.7;}
+@media(max-width:1000px){.stat-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:700px){.stat-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:900px){.insurancegrid,.calc-shell,.readiness-head,.calc-head{grid-template-columns:1fr;gap:24px;}.insurance .products,.calc-fields{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -304,13 +371,13 @@ footer{background:#1d252d;border-top:2px solid var(--victory-gold);}
   <div class="wrap">
     <div class="luis-grid">
       <div class="rv">
-        <div class="image-story-grid" style="grid-template-columns:1fr 1fr;gap:14px;align-items:start;">
+        <div class="image-story-grid" style="grid-template-columns:.8fr 1.2fr;gap:14px;align-items:stretch;">
           <div class="image-card image-card-large">
             <img src="B0A1A421-CE8E-4565-BF6C-7AF8B5351BFF.jpeg" alt="Luis Hernandez, Experior Financial Group">
           </div>
           <div class="image-stack" style="display:grid;gap:14px;grid-template-columns:1fr 1fr;">
             <div class="image-card">
-              <img src="9113F56E-5A73-4B76-918B-FF284E8E6E3A_1_105_c.jpeg" alt="Client-focused conversation">
+              <img src="9113F56E-5A73-4B76-918B-FF284E8E6E3A_1_105_c.jpeg" alt="Client-focused conversation" style="object-position:85% 40%;">
             </div>
             <div class="image-card">
               <img src="B0B9CCC1-5B5B-41E2-BEBB-600C7CED3D8E_1_105_c.jpeg" alt="A polished professional setting">
@@ -351,9 +418,10 @@ footer{background:#1d252d;border-top:2px solid var(--victory-gold);}
     </div>
     <div class="about-grid">
       <div class="about-body rv">
-        <p>Experior Financial Group is a North American financial services organization built on one simple idea — <strong>help families and business owners protect what they’ve built and prepare for what’s ahead.</strong></p>
+        <p>Experior Financial Group is a financial services organization and Insurance Marketing Organization built on one simple idea — <strong>help families and business owners protect what they’ve built and prepare for what’s ahead.</strong></p>
         <p>I work with clients who want thoughtful guidance around life insurance, income protection, debt strategy, retirement planning, and legacy planning. I also collaborate with referral partners who value a trusted, service-first approach backed by modern underwriting access and agent support.</p>
         <p>That means clear recommendations, careful follow-through, and a steady advisor who keeps every family and partner informed every step of the way.</p>
+        <a class="btn btn-ghost-em" href="https://usa.experiorfinancial.com/" target="_blank" rel="noopener">Learn more</a>
       </div>
       <div class="pullquote rv">
         <q>We don't just sell policies. We change the financial trajectory of families — and of the agents who serve them.</q>
@@ -366,8 +434,8 @@ footer{background:#1d252d;border-top:2px solid var(--victory-gold);}
 <section class="stats on-em">
   <div class="stats-in">
     <div class="stat rv"><div class="num">10<em>+</em></div><div class="lbl">Years Helping Clients</div></div>
-    <div class="stat rv"><div class="num">1:1</div><div class="lbl">Personal Guidance</div></div>
-    <div class="stat rv"><div class="num">Local</div><div class="lbl">San Antonio Support</div></div>
+    <div class="stat rv"><div class="num">1-on-1</div><div class="lbl">Personal Guidance</div></div>
+    <div class="stat rv"><div class="num">50 <em>States</em></div><div class="lbl">Local support &amp; remote opportunities</div></div>
   </div>
 </section>
 
@@ -389,34 +457,24 @@ footer{background:#1d252d;border-top:2px solid var(--victory-gold);}
   </div>
 </section>
 
-<section class="partner-up" id="partner-up">
-  <div class="partner-up-in">
-    <div class="partner-up-grid">
-      <div class="partner-up-lead rv">
-        <div class="shead">
-          <span class="eyebrow">Why Partner With Experior</span>
-          <h2>Built for producers who want <em>real upside.</em></h2>
-          <p>Experior gives serious agents a platform with meaningful compensation, real support, and a structure designed to reward production without politics, artificial caps, or internal games.</p>
-        </div>
-      </div>
-      <div class="partner-up-card rv">
-        <span class="eyebrow">Comp Range</span>
-        <div class="partner-up-stat">70<em>%</em>-170<em>%</em></div>
-        <h3>You earn what you produce.</h3>
-        <p>No splits, no ceiling, no games. The model is designed so performance is rewarded directly and transparently.</p>
-      </div>
-      <div class="partner-up-card rv">
-        <span class="eyebrow">Startup Cost</span>
-        <div class="partner-up-stat">$0</div>
-        <h3>Cost to Partner Up</h3>
-        <p>We license you, train you, and set you up to win from day one so you can focus on building skill, momentum, and production.</p>
-      </div>
-    </div>
-    <div class="partner-up-cta rv">
-      <a class="btn btn-brass" href="https://docs.google.com/forms/d/e/1FAIpQLSdfvr2W4Eg33lyhfXd9vJL7_Bm6iysYSS-93VV3ZzYoHyNUog/viewform" target="_blank" rel="noopener">Join the team</a>
-    </div>
-  </div>
-</section>
+<section class="sec insurance" id="insurance"><div class="wrap insurancegrid"><div class="insuranceintro rv"><p class="eyebrow">Life insurance, simplified</p><h2 class="display">Understand your options without the pressure.</h2><p>Life insurance can provide money to the people you choose if you pass away. It can help replace income, manage debts and final expenses, protect a home or business, and leave a legacy.</p><a class="btn btn-brass" href="https://calendly.com/lhernandez55-inc/business-opportunity" target="_blank" rel="noopener">Book a consultation here</a><p class="note">The right fit depends on your age, health, budget, responsibilities, and long-term goals.</p></div><div class="products rv">
+<article class="product"><button class="pbtn" type="button" data-solution="term"><span class="num">01</span><span class="ptitle">Term life insurance</span><span class="plus">View</span></button></article>
+<article class="product"><button class="pbtn" type="button" data-solution="whole"><span class="num">02</span><span class="ptitle">Whole life insurance</span><span class="plus">View</span></button></article>
+<article class="product"><button class="pbtn" type="button" data-solution="iul"><span class="num">03</span><span class="ptitle">Indexed universal life</span><span class="plus">View</span></button></article>
+<article class="product"><button class="pbtn" type="button" data-solution="final-expense"><span class="num">04</span><span class="ptitle">Final expense insurance</span><span class="plus">View</span></button></article>
+<article class="product"><button class="pbtn" type="button" data-solution="annuities"><span class="num">05</span><span class="ptitle">Annuities</span><span class="plus">View</span></button></article>
+<article class="product"><button class="pbtn" type="button" data-solution="living-benefits"><span class="num">06</span><span class="ptitle">Living benefits</span><span class="plus">View</span></button></article>
+</div></div></section>
+
+<section class="sec readiness" aria-labelledby="readiness-title"><div class="wrap"><div class="readiness-head rv"><div><p class="eyebrow">Why preparation matters</p><h2 class="display" id="readiness-title">Hard work deserves a plan that can withstand real life.</h2></div><p>Financial pressure is common across income levels. A clear strategy can turn uncertainty into measurable next steps—building reserves, protecting income, reducing costly debt, and preparing for retirement.</p></div><div class="stat-grid rv"><article class="stat-card"><strong>63%</strong><h3>Live from one paycheck to the next</h3><p>A strong income does not automatically create financial breathing room. A written plan helps direct cash flow with purpose.</p></article><article class="stat-card"><strong>53%</strong><h3>Could not absorb a $1,000 surprise from savings</h3><p>An emergency reserve can keep an ordinary setback from becoming long-term debt.</p></article><article class="stat-card"><strong>40%</strong><h3>Carry medical or dental debt</h3><p>Protection planning and liquid savings help preserve progress when health expenses arrive unexpectedly.</p></article><article class="stat-card"><strong>73%</strong><h3>Miss key questions on a basic money quiz</h3><p>Clear education matters. Better decisions begin with understanding the tradeoffs before choosing a product.</p></article><article class="stat-card"><strong>40%</strong><h3>Are uninsured or underinsured</h3><p>Workplace coverage may not be enough—or portable. A personal review can reveal the actual protection gap.</p></article><article class="stat-card"><strong>40%</strong><h3>Have no retirement investments</h3><p>Turning “someday” into a target number makes it easier to define a realistic monthly action.</p></article></div><p class="source-note">Figures are rounded snapshots from national consumer-finance research, including studies published by PYMNTS/LendingClub, Bankrate, KFF, FINRA Foundation, LIMRA/Life Happens, and the Federal Reserve. Survey methods, dates, and definitions differ; statistics are provided for general education.</p></div></section>
+
+<dialog class="solution-modal" id="solutionModal" aria-labelledby="solutionTitle"><div class="modal-head"><div><p class="modal-kicker">Protection, explained simply</p><h3 id="solutionTitle"></h3></div><button class="modal-close" type="button" aria-label="Close window">×</button></div><div class="modal-body" id="solutionContent"></div></dialog>
+<template id="solution-term"><p class="modal-lead">Term life insurance provides death-benefit protection for a specific period, commonly 10, 20, or 30 years.</p><p>It is often used to protect temporary financial responsibilities such as income replacement, a mortgage, business obligations, or the years while children depend on you. It generally offers more coverage per premium dollar than permanent insurance, but it normally does not build cash value.</p><p class="modal-note">Available terms, conversion options, riders, pricing, and eligibility vary by carrier and are subject to underwriting approval.</p></template>
+<template id="solution-whole"><p class="modal-lead">Whole life insurance is designed to provide lifelong protection when required premiums are paid.</p><p>It typically includes fixed premiums, a guaranteed death benefit, and cash value that grows according to the policy contract. It may be considered for legacy planning, permanent protection, or final expenses.</p><p class="modal-note">Guarantees depend on the issuing carrier’s claims-paying ability. Product availability, riders, and approval are carrier-specific and subject to underwriting.</p></template>
+<template id="solution-iul"><p class="modal-lead">Indexed universal life insurance offers flexible permanent protection with a cash-value component.</p><p>Interest may be credited partly according to the performance of a market index, subject to the policy’s caps, participation rates, spreads, floors, charges, and other terms. The policy is not directly invested in the stock market and requires appropriate funding and ongoing review.</p><p class="modal-note">Index options, illustrated values, riders, costs, and underwriting requirements vary by carrier. Non-guaranteed values may change, and loans or withdrawals can reduce policy values and benefits.</p></template>
+<template id="solution-final-expense"><p class="modal-lead">Final expense insurance is generally smaller permanent life insurance intended to help with end-of-life costs.</p><p>Benefits may be used for funeral and burial expenses, remaining medical bills, personal debts, or other needs chosen by the beneficiary. Applications often use simplified health questions, although approval is not automatic.</p><p class="modal-note">Benefit amounts, graded-benefit periods, waiting periods, pricing, and eligibility vary by carrier and are subject to underwriting approval.</p></template>
+<template id="solution-annuities"><p class="modal-lead">An annuity is a long-term insurance contract designed to help accumulate retirement assets or create an income stream.</p><p>Depending on the contract, an annuity may offer fixed interest, index-linked interest-crediting strategies, principal protection from direct market losses, or options for guaranteed lifetime income. Annuities are not life insurance and are evaluated separately based on retirement goals, liquidity needs, time horizon, and suitability.</p><p class="modal-note">Annuity guarantees rely on the issuing carrier’s claims-paying ability. Contracts may include surrender charges, withdrawal limits, taxes, penalties, rider fees, and carrier-specific restrictions.</p></template>
+<template id="solution-living-benefits"><p class="modal-lead">Living benefits are policy riders that may let an insured access part of a life insurance death benefit while still living after a qualifying illness or injury.</p><div class="benefit-grid"><div class="benefit-item"><strong>Terminal illness</strong><span>A qualifying diagnosis with a limited life expectancy under the rider’s definition. The applicable period can differ by carrier and state.</span></div><div class="benefit-item"><strong>Chronic illness</strong><span>Often involves being unable to perform at least two of six activities of daily living—or having qualifying severe cognitive impairment.</span></div><div class="benefit-item"><strong>Critical illness</strong><span>May include defined conditions such as cancer, heart attack, stroke, end-stage renal failure, ALS, or a major organ transplant.</span></div><div class="benefit-item"><strong>Critical injury</strong><span>On eligible riders, qualifying injuries may include coma, paralysis, severe burns, or traumatic brain injury.</span></div><div class="benefit-item"><strong>Alzheimer’s disease</strong><span>Some eligible policies offer a separate benefit for a qualifying Alzheimer’s disease or Lewy Body Dementia diagnosis.</span></div><div class="benefit-item"><strong>Cognitive impairment</strong><span>Alzheimer’s disease and other forms of dementia may also qualify under certain chronic-illness riders when policy definitions are met.</span></div></div><p class="modal-note"><strong>Important:</strong> Living benefits are carrier-specific, product-specific, rider-specific, and state-specific. Availability and eligibility are subject to underwriting approval and the exact policy contract. Accelerating benefits generally reduces the remaining death benefit and may reduce cash value or affect other riders. Benefits may also have tax or public-assistance consequences; consult qualified tax and legal professionals.</p></template>
 
 <section class="partners" id="partners">
   <div class="partners-in rv">
@@ -609,6 +667,8 @@ footer{background:#1d252d;border-top:2px solid var(--victory-gold);}
   </div>
 </section>
 
+<section class="sec calculator" id="calculator" aria-labelledby="calculator-title"><div class="wrap"><div class="calc-head rv"><div><p class="eyebrow">Financial independence calculator</p><h2 class="display" id="calculator-title">Give your future a working number.</h2></div><p>Estimate the investment balance and monthly saving pace that could support your desired retirement income. Change any assumption and the results update instantly.</p></div><div class="calc-shell rv"><form class="calc-form" id="fiForm"><div class="calc-fields"><div class="calc-field"><label for="desiredIncome">Desired annual retirement income</label><div class="calc-input"><span>$</span><input id="desiredIncome" type="number" min="0" step="1000" value="100000" inputmode="decimal"></div></div><div class="calc-field"><label for="currentSavings">Current retirement savings</label><div class="calc-input"><span>$</span><input id="currentSavings" type="number" min="0" step="1000" value="50000" inputmode="decimal"></div></div><div class="calc-field"><label for="monthlySavings">Current monthly savings</label><div class="calc-input"><span>$</span><input id="monthlySavings" type="number" min="0" step="50" value="1000" inputmode="decimal"></div></div><div class="calc-field"><label for="annualReturn">Estimated annual return</label><div class="calc-input suffix"><input id="annualReturn" type="number" min="0" max="15" step="0.1" value="7" inputmode="decimal"><span>%</span></div></div><div class="calc-field"><label for="currentAge">Current age</label><div class="calc-input"><input id="currentAge" type="number" min="18" max="89" step="1" value="40" inputmode="numeric"></div></div><div class="calc-field"><label for="retirementAge">Target retirement age</label><div class="calc-input"><input id="retirementAge" type="number" min="19" max="90" step="1" value="65" inputmode="numeric"></div></div><div class="calc-field"><label for="socialSecurity">Expected monthly Social Security</label><div class="calc-input"><span>$</span><input id="socialSecurity" type="number" min="0" step="100" value="2000" inputmode="decimal"></div></div><div class="calc-field"><label for="pensionIncome">Monthly pension or other income</label><div class="calc-input"><span>$</span><input id="pensionIncome" type="number" min="0" step="100" value="0" inputmode="decimal"></div></div><label class="calc-check"><input id="adjustInflation" type="checkbox"><span>Adjust the income target for estimated inflation of 2.5% per year until retirement.</span></label></div></form><aside class="calc-results" aria-live="polite"><p class="result-kicker">Your planning snapshot</p><div class="result-card"><span>Estimated financial independence number</span><strong id="fiNumber">$0</strong></div><div class="result-card"><span>Additional monthly savings estimated</span><strong id="extraMonthly">$0</strong></div><div class="result-card"><span>Projected progress at retirement</span><strong id="progressPercent">0%</strong><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div></div><ul class="plan-list" id="planList"></ul><a class="btn btn-brass" href="https://calendly.com/lhernandez55-inc/business-opportunity" target="_blank" rel="noopener">Talk through the numbers</a><p class="calc-disclaimer">Educational estimate only—not financial, investment, tax, or legal advice. The calculation uses a 4% planning withdrawal assumption and does not account for taxes, fees, market volatility, benefit changes, or every personal circumstance. Returns and retirement income are not guaranteed.</p></aside></div></div></section>
+
 <section class="sec why" id="why">
   <div class="wrap">
     <div class="why-grid">
@@ -632,12 +692,12 @@ footer{background:#1d252d;border-top:2px solid var(--victory-gold);}
   <div class="foot-in">
     <div class="foot-top">
       <div class="foot-brand"><b>Experior Financial Group</b><small>San Antonio · Texas</small><p>Building financial foundations for families to empower them today and leave a legacy for tomorrow.</p></div>
-      <div class="foot-col"><h4>Explore</h4><a href="#about">The Firm</a><a href="#products">Solutions</a><a href="#why">Why Luis</a><a href="#luis">Meet Luis</a></div>
     </div>
     <div class="foot-contact-row">
       <a class="foot-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSdfvr2W4Eg33lyhfXd9vJL7_Bm6iysYSS-93VV3ZzYoHyNUog/viewform" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span>Join the team</span></a>
       <a class="foot-contact" href="https://www.instagram.com/luis_hernandezsatx" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow on Instagram</span></a>
       <a class="foot-contact" href="tel:2104395309" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5h4l2 4-2 2a15 15 0 006 6l2-2 4 2v4a2 2 0 01-2 2h-1C8 21 3 16 3 9V8a2 2 0 012-2h1z"/></svg><span>210-439-5309</span></a>
+      <a class="foot-contact" href="https://usa.experiorfinancial.com/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.300 6.300-3.800 9c-2.500-2.700-3.800-5.700-3.800-9S9.500 5.700 12 3z"/></svg><span>Experior Financial Group</span></a>
     </div>
     <div class="foot-bottom"><span>© 2026 Experior Financial Group Inc. · All Rights Reserved</span><span>San Antonio, TX · Luis Hernandez</span></div>
     <p class="foot-disc">As with any business opportunity, individual results vary based on effort, experience, and market conditions. There are no guarantees of income. All insurance products are subject to state licensing requirements. Experior Financial Group Inc.</p>
@@ -784,6 +844,13 @@ footer{background:#1d252d;border-top:2px solid var(--victory-gold);}
 
     setActiveTab('term');
   });
+</script>
+<script src="statistics-interactions.js"></script>
+<script>
+(function(){
+const solutionModal=document.getElementById('solutionModal'),solutionTitle=document.getElementById('solutionTitle'),solutionContent=document.getElementById('solutionContent'),solutionClose=solutionModal.querySelector('.modal-close');let solutionTrigger=null;document.querySelectorAll('[data-solution]').forEach(button=>button.addEventListener('click',()=>{const template=document.getElementById('solution-'+button.dataset.solution);solutionTrigger=button;solutionTitle.textContent=button.querySelector('.ptitle').textContent;solutionContent.replaceChildren(template.content.cloneNode(true));solutionModal.showModal();document.body.classList.add('modal-open')}));function closeSolution(){solutionModal.close()}solutionClose.addEventListener('click',closeSolution);solutionModal.addEventListener('click',event=>{if(event.target===solutionModal)closeSolution()});solutionModal.addEventListener('close',()=>{document.body.classList.remove('modal-open');if(solutionTrigger)solutionTrigger.focus()});
+const fiInputs=[...document.querySelectorAll('#fiForm input')],money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});function fiValue(id){return Math.max(0,Number(document.getElementById(id).value)||0)}function updateFi(){const income=fiValue('desiredIncome'),saved=fiValue('currentSavings'),monthly=fiValue('monthlySavings'),annualReturn=Math.min(15,fiValue('annualReturn'))/100,currentAge=fiValue('currentAge'),retirementAge=fiValue('retirementAge'),years=Math.max(0,retirementAge-currentAge),months=Math.round(years*12),ss=fiValue('socialSecurity'),pension=fiValue('pensionIncome'),inflation=document.getElementById('adjustInflation').checked;const futureIncome=income*(inflation?Math.pow(1.025,years):1),incomeGap=Math.max(0,futureIncome-(ss+pension)*12),target=incomeGap/.04,rate=annualReturn/12,growth=rate?Math.pow(1+rate,months):1,futureSaved=saved*growth,annuityFactor=months?(rate?(growth-1)/rate:months):0,futureContributions=monthly*annuityFactor,projected=futureSaved+futureContributions,requiredMonthly=annuityFactor?Math.max(0,(target-futureSaved)/annuityFactor):0,extra=Math.max(0,requiredMonthly-monthly),progress=target?Math.min(100,projected/target*100):100;document.getElementById('fiNumber').textContent=money.format(target);document.getElementById('extraMonthly').textContent=years>0?money.format(extra):'Set a future age';document.getElementById('progressPercent').textContent=Math.round(progress)+'%';document.getElementById('progressFill').style.width=progress+'%';const plan=document.getElementById('planList');plan.replaceChildren();const items=years<=0?['Choose a target retirement age later than your current age.']:[`${years} years remain in this planning window.`,`Your current path is estimated to reach ${money.format(projected)}.`,extra>0?`A total monthly pace near ${money.format(requiredMonthly)} may close the estimated gap.`:'Your entered saving pace meets or exceeds this simplified target.',`Expected income sources offset ${money.format((ss+pension)*12)} of annual retirement needs.`];items.forEach(text=>{const li=document.createElement('li');li.textContent=text;plan.append(li)})}fiInputs.forEach(input=>input.addEventListener('input',updateFi));updateFi();
+})();
 </script>
 </body>
 </html>
