@@ -874,7 +874,7 @@ body.modal-open{overflow:hidden;}
     getQuoteBtn.addEventListener('click',calculateQuote);
 
     // Paste the Google Apps Script web app URL here (see google-apps-script.gs).
-    const QUOTE_ENDPOINT='https://script.google.com/macros/s/AKfycbwFGgiGwS-bcnM51lO-gxkGrKCj9YlqhROmudeuqNZiweouni1cCIPXuo1wUyulacaucg/exec';
+    const QUOTE_ENDPOINT='https://script.google.com/macros/s/AKfycbwPUka8UXJ5Ts8fVg3JJEqJdIkEPY8C4u6Xr1fcP1eZB2jhvvvp951qP90LlU-F-P2HKg/exec';
     const quoteFirstName=document.getElementById('quoteFirstName');
     const quoteLastName=document.getElementById('quoteLastName');
     const leadForm=document.getElementById('leadForm');
@@ -928,7 +928,7 @@ const fiInputs=[...document.querySelectorAll('#fiForm input')],money=new Intl.Nu
 </script>
 <script>
 (function(){
-  const ENDPOINT='https://script.google.com/macros/s/AKfycbwFGgiGwS-bcnM51lO-gxkGrKCj9YlqhROmudeuqNZiweouni1cCIPXuo1wUyulacaucg/exec';
+  const ENDPOINT='https://script.google.com/macros/s/AKfycbwPUka8UXJ5Ts8fVg3JJEqJdIkEPY8C4u6Xr1fcP1eZB2jhvvvp951qP90LlU-F-P2HKg/exec';
   const $=id=>document.getElementById(id);
   const form=$('planForm'),status=$('planStatus'),submit=$('planSubmit');
   $('sendPlanBtn').addEventListener('click',()=>{form.hidden=false;form.scrollIntoView({behavior:'smooth',block:'nearest'});$('planFirst').focus();});
