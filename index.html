@@ -384,6 +384,16 @@ body.modal-open{overflow:hidden;}
 .apply-submit{width:100%;justify-content:center;margin-top:6px;}
 .apply-status{min-height:1.2em;text-align:center;color:var(--victory-gold);font-size:.92rem;}
 .apply-consent{text-align:center;font-size:.72rem;opacity:.7;}
+.apply-checks{border:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:10px;}
+.apply-checks legend{font-family:'Spline Sans Mono',monospace;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--steel-chrome);margin-bottom:10px;padding:0;}
+.apply-hint{text-transform:none;letter-spacing:.02em;opacity:.7;}
+.apply-check{display:flex;align-items:center;gap:14px;cursor:pointer;padding:12px 14px;border:1px solid var(--onyx);border-radius:8px;background:#1e3849;color:var(--white-head);font-family:'Plus Jakarta Sans',sans-serif;font-size:1rem;letter-spacing:0;text-transform:none;}
+.apply-check input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:0;border:2px solid var(--steel-chrome);border-radius:4px;background:transparent;display:grid;place-content:center;cursor:pointer;}
+.apply-check input::after{content:"";width:12px;height:12px;transform:scale(0);transition:transform .12s;background:var(--victory-gold);clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0,43% 62%);}
+.apply-check input:checked{border-color:var(--victory-gold);}
+.apply-check input:checked::after{transform:scale(1);}
+.apply-check:has(input:checked){border-color:var(--victory-gold);}
+.apply-check input:focus-visible{outline:2px solid var(--victory-gold);outline-offset:2px;}
 @media(max-width:600px){.apply-form{padding:28px 20px 22px;}.apply-modal .form-grid{grid-template-columns:1fr;}.apply-modal .form-span-2{grid-column:auto;}}
 </style>
 </head>
@@ -812,7 +822,7 @@ body.modal-open{overflow:hidden;}
       <div class="form-group"><label for="apAge">Age range *</label><select id="apAge" required><option value="">Select</option><option value="18–24">18–24</option><option value="25–34">25–34</option><option value="35–44">35–44</option><option value="45–54">45–54</option><option value="55+">55+</option></select></div>
       <div class="form-group form-span-2"><label for="apLicensed">Are you currently licensed to sell life insurance? *</label><select id="apLicensed" required><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option><option value="In progress">In progress</option></select></div>
       <div class="form-group form-span-2"><label for="apInsta">Instagram handle (optional)</label><input id="apInsta" type="text" autocomplete="off" placeholder="@yourhandle"></div>
-      <div class="form-group form-span-2"><label for="apWhy">Why do you want to join? *</label><textarea id="apWhy" rows="4" required placeholder="Tell us what drives you. What are you building toward? Why now?"></textarea></div>
+      <fieldset class="form-group form-span-2 apply-checks"><legend>What attracted you? * <span class="apply-hint">(choose all that apply)</span></legend><label class="apply-check"><input type="checkbox" name="attracted" value="Passive Income"><span>Passive Income</span></label><label class="apply-check"><input type="checkbox" name="attracted" value="Helping People"><span>Helping People</span></label><label class="apply-check"><input type="checkbox" name="attracted" value="Leadership"><span>Leadership</span></label><label class="apply-check"><input type="checkbox" name="attracted" value="Career Change"><span>Career Change</span></label><label class="apply-check"><input type="checkbox" name="attracted" value="Time Flexibility"><span>Time Flexibility</span></label></fieldset>
       <div class="form-group form-span-2"><label for="apHeard">How did you hear about us? *</label><select id="apHeard" required><option value="">Select</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="TikTok">TikTok</option><option value="Referred by an agent">Referred by an agent</option><option value="Friend or family">Friend or family</option><option value="Other">Other</option></select></div>
     </div>
     <input id="apWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">
@@ -1076,12 +1086,14 @@ const fiInputs=[...document.querySelectorAll('#fiForm input')],money=new Intl.Nu
     e.preventDefault();
     if($('apWebsite').value)return;
     if(!form.checkValidity()){form.reportValidity();return;}
+    const attracted=[...form.querySelectorAll('input[name=attracted]:checked')].map(c=>c.value).join(', ');
+    if(!attracted){status.textContent='Please choose at least one option for "What attracted you?"';return;}
     const payload={
       formType:'prospect',
       firstName:$('apFirst').value.trim(),lastName:$('apLast').value.trim(),
       email:$('apEmail').value.trim(),phone:$('apPhone').value.trim(),
       state:$('apState').value,ageRange:$('apAge').value,licensed:$('apLicensed').value,
-      instagram:$('apInsta').value.trim(),whyJoin:$('apWhy').value.trim(),howHeard:$('apHeard').value,
+      instagram:$('apInsta').value.trim(),attracted:attracted,whyJoin:attracted,howHeard:$('apHeard').value,
       page:location.href
     };
     submit.disabled=true;status.textContent='Sending...';
