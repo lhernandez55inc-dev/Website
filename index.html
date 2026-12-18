@@ -141,9 +141,9 @@ img{display:block;max-width:100%;}
 .why-photo{margin-top:24px;max-width:340px;border:1px solid var(--onyx);border-radius:12px;overflow:hidden;}
 .why-photo img{width:100%;display:block;} 
 .why-left .shead h2 em{color:#f3d48a;} 
-.why-item{border-top:1px solid var(--onyx);} 
+.why-item{border-top:1px solid var(--onyx);padding:18px 0;} 
 .why-item .mk{font-family:'Spline Sans Mono',monospace;font-size:.72rem;color:var(--victory-gold);} 
-.why-item h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.32rem;color:var(--white-head);} 
+.why-item h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.32rem;color:var(--victory-gold);margin-bottom:8px;} 
 .why-item p{font-size:.98rem;line-height:1.66;color:var(--steel-chrome);} 
 
 /* LUIS - Bold & Gold */
@@ -285,11 +285,11 @@ footer{background:#1e3749;border-top:2px solid var(--victory-gold);}
 .insuranceintro .note{font-size:.85rem;color:var(--steel-chrome);opacity:.8;}
 .insurance .products{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:none;padding:0;}
 .product{margin:0;}
-.pbtn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;color:var(--white-head);font:inherit;background:linear-gradient(180deg,#305975,#294b63);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:20px 18px;transition:border-color .25s,transform .2s,background .25s;}
+.pbtn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;cursor:pointer;color:var(--white-head);font:inherit;background:linear-gradient(180deg,#305975,#294b63);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:32px 26px;min-height:96px;transition:border-color .25s,transform .2s,background .25s;}
 .pbtn:focus-visible{border-color:rgba(198,154,53,.5);transform:translateY(-2px);background:linear-gradient(180deg,#366383,#2e546f);outline:none;}
 .pbtn .num{font-family:'Spline Sans Mono',monospace;font-size:.72rem;color:var(--victory-gold);}
-.pbtn .ptitle{flex:1;font-family:'Fraunces',serif;font-size:1.08rem;}
-.pbtn .plus{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--victory-gold);}
+.pbtn .ptitle{flex:1;font-family:'Fraunces',serif;font-size:1.32rem;}
+.pbtn .plus{font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--victory-gold);}
 .solution-modal{width:min(640px,calc(100vw - 32px));max-height:86vh;overflow:auto;padding:0;border:1px solid rgba(198,154,53,.4);border-radius:16px;background:#284961;color:var(--white-head);box-shadow:0 30px 80px rgba(0,0,0,.5);}
 .solution-modal::backdrop{background:rgba(12,17,23,.72);backdrop-filter:blur(3px);}
 .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 28px 14px;border-bottom:1px solid var(--onyx);}
@@ -385,7 +385,7 @@ body.modal-open{overflow:hidden;}
       <li class="lk"><a href="#about">The Firm</a></li>
       <li class="lk"><a href="#products">Solutions</a></li>
       <li class="lk"><a href="#why">The Partnership</a></li>
-      <li class="lk"><a href="#work-with-us">Work With Us</a></li>
+      <li class="lk"><a href="#work-with-us">Work With Us FAQ</a></li>
       <li class="lk"><a href="#luis">Luis</a></li>
       <li><a class="nav-btn" href="https://calendly.com/lhernandez55-inc/business-opportunity" target="_blank" rel="noopener">Book a Call</a></li>
     </ul>
@@ -443,7 +443,7 @@ body.modal-open{overflow:hidden;}
         <p class="luis-bio">As a 12-year Army veteran with five combat tours, I bring discipline, focus, and a mission-first commitment to every financial plan. I treat your family, business, and referral relationships with the same respect and reliability I brought to service.</p>
         <p class="luis-bio">Whether you’re evaluating protection for your family, planning for a business transition, or looking for a trusted partner to collaborate with, I’d be glad to connect.</p>
         <div class="luis-contacts">
-          <a class="lc" href="https://docs.google.com/forms/d/e/1FAIpQLSdfvr2W4Eg33lyhfXd9vJL7_Bm6iysYSS-93VV3ZzYoHyNUog/viewform" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span>Join the team</span><span class="arr" style="margin-left:auto;font-family:'Spline Sans Mono',monospace;font-size:.8rem;opacity:.5;">↗</span></a>
+          <a class="lc" href="https://docs.google.com/forms/d/e/1FAIpQLSeQQeQ25bUc3iG7qKGiREv_mHcuT02uLqSxtI8nYWXkkFYGLg/viewform?usp=publish-editor" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span>Join the team</span><span class="arr" style="margin-left:auto;font-family:'Spline Sans Mono',monospace;font-size:.8rem;opacity:.5;">↗</span></a>
           <a class="lc" href="https://www.instagram.com/luis_hernandezsatx" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow on Instagram</span><span class="arr" style="margin-left:auto;font-family:'Spline Sans Mono',monospace;font-size:.8rem;opacity:.5;">↗</span></a>
           <a class="lc" href="tel:2104395309" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5h4l2 4-2 2a15 15 0 006 6l2-2 4 2v4a2 2 0 01-2 2h-1C8 21 3 16 3 9V8a2 2 0 012-2h1z"/></svg><span>210-439-5309</span></a>
         </div>
@@ -502,15 +502,6 @@ body.modal-open{overflow:hidden;}
   </div>
 </section>
 
-<section class="sec insurance" id="insurance"><div class="wrap insurancegrid"><div class="insuranceintro rv"><p class="eyebrow">Life insurance, simplified</p><h2 class="display">Understand your options without the pressure.</h2><p>Life insurance can provide money to the people you choose if you pass away. It can help replace income, manage debts and final expenses, protect a home or business, and leave a legacy.</p><a class="btn btn-brass" href="https://calendly.com/lhernandez55-inc/business-opportunity" target="_blank" rel="noopener">Book a consultation here</a><p class="note">The right fit depends on your age, health, budget, responsibilities, and long-term goals.</p></div><div class="products rv">
-<article class="product"><button class="pbtn" type="button" data-solution="term"><span class="num">01</span><span class="ptitle">Term life insurance</span><span class="plus">View</span></button></article>
-<article class="product"><button class="pbtn" type="button" data-solution="whole"><span class="num">02</span><span class="ptitle">Whole life insurance</span><span class="plus">View</span></button></article>
-<article class="product"><button class="pbtn" type="button" data-solution="iul"><span class="num">03</span><span class="ptitle">Indexed universal life</span><span class="plus">View</span></button></article>
-<article class="product"><button class="pbtn" type="button" data-solution="final-expense"><span class="num">04</span><span class="ptitle">Final expense insurance</span><span class="plus">View</span></button></article>
-<article class="product"><button class="pbtn" type="button" data-solution="annuities"><span class="num">05</span><span class="ptitle">Annuities</span><span class="plus">View</span></button></article>
-<article class="product"><button class="pbtn" type="button" data-solution="living-benefits"><span class="num">06</span><span class="ptitle">Living benefits</span><span class="plus">View</span></button></article>
-</div></div></section>
-
 <section class="sec readiness" aria-labelledby="readiness-title"><div class="wrap"><div class="readiness-head rv"><div><p class="eyebrow">Why preparation matters</p><h2 class="display" id="readiness-title">Hard work deserves a plan that can withstand real life.</h2></div><p>Financial pressure is common across income levels. A clear strategy can turn uncertainty into measurable next steps—building reserves, protecting income, reducing costly debt, and preparing for retirement.</p></div><div class="stat-grid rv"><article class="stat-card"><strong>63%</strong><h3>Live from one paycheck to the next</h3><p>A strong income does not automatically create financial breathing room. A written plan helps direct cash flow with purpose.</p></article><article class="stat-card"><strong>53%</strong><h3>Could not absorb a $1,000 surprise from savings</h3><p>An emergency reserve can keep an ordinary setback from becoming long-term debt.</p></article><article class="stat-card"><strong>40%</strong><h3>Carry medical or dental debt</h3><p>Protection planning and liquid savings help preserve progress when health expenses arrive unexpectedly.</p></article><article class="stat-card"><strong>73%</strong><h3>Miss key questions on a basic money quiz</h3><p>Clear education matters. Better decisions begin with understanding the tradeoffs before choosing a product.</p></article><article class="stat-card"><strong>40%</strong><h3>Are uninsured or underinsured</h3><p>Workplace coverage may not be enough—or portable. A personal review can reveal the actual protection gap.</p></article><article class="stat-card"><strong>40%</strong><h3>Have no retirement investments</h3><p>Turning “someday” into a target number makes it easier to define a realistic monthly action.</p></article></div><p class="source-note">Figures are rounded snapshots from national consumer-finance research, including studies published by PYMNTS/LendingClub, Bankrate, KFF, FINRA Foundation, LIMRA/Life Happens, and the Federal Reserve. Survey methods, dates, and definitions differ; statistics are provided for general education.</p></div></section>
 
 <dialog class="solution-modal" id="solutionModal" aria-labelledby="solutionTitle"><div class="modal-head"><div><p class="modal-kicker">Protection, explained simply</p><h3 id="solutionTitle"></h3></div><button class="modal-close" type="button" aria-label="Close window">×</button></div><div class="modal-body" id="solutionContent"></div></dialog>
@@ -521,87 +512,14 @@ body.modal-open{overflow:hidden;}
 <template id="solution-annuities"><p class="modal-lead">An annuity is a long-term insurance contract designed to help accumulate retirement assets or create an income stream.</p><p>Depending on the contract, an annuity may offer fixed interest, index-linked interest-crediting strategies, principal protection from direct market losses, or options for guaranteed lifetime income. Annuities are not life insurance and are evaluated separately based on retirement goals, liquidity needs, time horizon, and suitability.</p><p class="modal-note">Annuity guarantees rely on the issuing carrier’s claims-paying ability. Contracts may include surrender charges, withdrawal limits, taxes, penalties, rider fees, and carrier-specific restrictions.</p></template>
 <template id="solution-living-benefits"><p class="modal-lead">Living benefits are policy riders that may let an insured access part of a life insurance death benefit while still living after a qualifying illness or injury.</p><div class="benefit-grid"><div class="benefit-item"><strong>Terminal illness</strong><span>A qualifying diagnosis with a limited life expectancy under the rider’s definition. The applicable period can differ by carrier and state.</span></div><div class="benefit-item"><strong>Chronic illness</strong><span>Often involves being unable to perform at least two of six activities of daily living—or having qualifying severe cognitive impairment.</span></div><div class="benefit-item"><strong>Critical illness</strong><span>May include defined conditions such as cancer, heart attack, stroke, end-stage renal failure, ALS, or a major organ transplant.</span></div><div class="benefit-item"><strong>Critical injury</strong><span>On eligible riders, qualifying injuries may include coma, paralysis, severe burns, or traumatic brain injury.</span></div><div class="benefit-item"><strong>Alzheimer’s disease</strong><span>Some eligible policies offer a separate benefit for a qualifying Alzheimer’s disease or Lewy Body Dementia diagnosis.</span></div><div class="benefit-item"><strong>Cognitive impairment</strong><span>Alzheimer’s disease and other forms of dementia may also qualify under certain chronic-illness riders when policy definitions are met.</span></div></div><p class="modal-note"><strong>Important:</strong> Living benefits are carrier-specific, product-specific, rider-specific, and state-specific. Availability and eligibility are subject to underwriting approval and the exact policy contract. Accelerating benefits generally reduces the remaining death benefit and may reduce cash value or affect other riders. Benefits may also have tax or public-assistance consequences; consult qualified tax and legal professionals.</p></template>
 
-<section class="partners" id="partners">
-  <div class="partners-in rv">
-    <div class="partners-head">
-      <div>
-        <span class="eyebrow">Trusted Insurance Carriers</span>
-        <h2>Carrier partners clients can explore directly.</h2>
-      </div>
-      <p>Each tile below represents a carrier partner and opens that carrier’s own website when clicked, so visitors can learn more directly.</p>
-    </div>
-    <div class="partner-marquee" aria-label="Trusted insurance carrier partners">
-      <div class="partner-track" id="partnerTrack">
-        <div class="partner-card partner-logo-card">
-          <a class="partner-logo-link" href="https://www.nationallife.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit National Life Group"><img class="partner-logo" src="NLG.png" alt="National Life Group" loading="lazy"></a>
-          <span>National Life Group</span>
-          <a class="partner-card-link" href="https://www.nationallife.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
-        </div>
-        <div class="partner-card partner-logo-card">
-          <a class="partner-logo-link" href="https://www.assurity.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Assurity"><img class="partner-logo" src="Assurity.gif" alt="Assurity" loading="lazy"></a>
-          <span>Assurity</span>
-          <a class="partner-card-link" href="https://www.assurity.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
-        </div>
-        <div class="partner-card partner-logo-card">
-          <a class="partner-logo-link" href="https://www.mutualofomaha.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Mutual of Omaha"><img class="partner-logo" src="MOO.png" alt="Mutual of Omaha" loading="lazy"></a>
-          <span>Mutual of Omaha</span>
-          <a class="partner-card-link" href="https://www.mutualofomaha.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
-        </div>
-        <div class="partner-card partner-logo-card">
-          <a class="partner-logo-link" href="https://annexus.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Annexus"><img class="partner-logo" src="1.png" alt="Annexus" loading="lazy"></a>
-          <span>Annexus</span>
-          <a class="partner-card-link" href="https://annexus.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
-        </div>
-        <div class="partner-card partner-logo-card">
-          <a class="partner-logo-link" href="https://www.guardianlife.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Guardian Life"><img class="partner-logo" src="GuardianLife.png" alt="Guardian Life" loading="lazy"></a>
-          <span>Guardian Life</span>
-          <a class="partner-card-link" href="https://www.guardianlife.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
-        </div>
-        <div class="partner-card partner-logo-card transamerica-card">
-          <a class="partner-logo-link" href="https://www.transamerica.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Transamerica"><img class="partner-logo" src="new-transamerica-logo.png" alt="Transamerica" loading="lazy"></a>
-          <span class="transamerica-name">Transamerica</span>
-          <a class="partner-card-link" href="https://www.transamerica.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
-        </div>
-        <div class="partner-card partner-logo-card">
-          <a class="partner-logo-link" href="https://www.allianzlife.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Allianz"><img class="partner-logo" src="3.png" alt="Allianz" loading="lazy"></a>
-          <span>Allianz</span>
-          <a class="partner-card-link" href="https://www.allianzlife.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
-        </div>
-        <div class="partner-card partner-logo-card">
-          <a class="partner-logo-link" href="https://www.prudential.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Prudential"><img class="partner-logo" src="Prudential.png" alt="Prudential" loading="lazy"></a>
-          <span>Prudential</span>
-          <a class="partner-card-link" href="https://www.prudential.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
-        </div>
-        <div class="partner-card partner-logo-card">
-          <a class="partner-logo-link" href="https://www.massmutual.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit MassMutual"><img class="partner-logo" src="MassMutual.png" alt="MassMutual" loading="lazy"></a>
-          <span>MassMutual</span>
-          <a class="partner-card-link" href="https://www.massmutual.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
-        </div>
-        <div class="partner-card partner-logo-card">
-          <a class="partner-logo-link" href="https://www.nationwide.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Nationwide"><img class="partner-logo" src="Nationwide.png" alt="Nationwide" loading="lazy"></a>
-          <span>Nationwide</span>
-          <a class="partner-card-link" href="https://www.nationwide.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
-        </div>
-        <div class="partner-card partner-logo-card">
-          <a class="partner-logo-link" href="https://www.fglife.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit F&G"><img class="partner-logo" src="Picture1.png" alt="F&G" loading="lazy"></a>
-          <span>F&amp;G</span>
-          <a class="partner-card-link" href="https://www.fglife.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
-        </div>
-      </div>
-      <div class="partner-slider">
-        <div class="partner-slider-meta">
-          <span>Swipe to explore</span>
-          <span id="partnerSliderValue">0%</span>
-        </div>
-        <div class="partner-slider-controls">
-          <button id="partnerPrev" class="partner-arrow" type="button" aria-label="Scroll partner logos left">&#x2039;</button>
-          <input id="partnerSlider" type="range" min="0" max="100" value="0" aria-label="Carousel position">
-          <button id="partnerNext" class="partner-arrow" type="button" aria-label="Scroll partner logos right">&#x203A;</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="sec insurance" id="insurance"><div class="wrap insurancegrid"><div class="insuranceintro rv"><p class="eyebrow">Life insurance, simplified</p><h2 class="display">Understand your options without the pressure.</h2><p>Life insurance can provide money to the people you choose if you pass away. It can help replace income, manage debts and final expenses, protect a home or business, and leave a legacy.</p><a class="btn btn-brass" href="https://calendly.com/lhernandez55-inc/business-opportunity" target="_blank" rel="noopener">Book a consultation here</a><p class="note">The right fit depends on your age, health, budget, responsibilities, and long-term goals.</p></div><div class="products rv">
+<article class="product"><button class="pbtn" type="button" data-solution="term"><span class="ptitle">Term life insurance</span><span class="plus">View</span></button></article>
+<article class="product"><button class="pbtn" type="button" data-solution="whole"><span class="ptitle">Whole life insurance</span><span class="plus">View</span></button></article>
+<article class="product"><button class="pbtn" type="button" data-solution="iul"><span class="ptitle">Indexed universal life</span><span class="plus">View</span></button></article>
+<article class="product"><button class="pbtn" type="button" data-solution="final-expense"><span class="ptitle">Final expense insurance</span><span class="plus">View</span></button></article>
+<article class="product"><button class="pbtn" type="button" data-solution="annuities"><span class="ptitle">Annuities</span><span class="plus">View</span></button></article>
+<article class="product"><button class="pbtn" type="button" data-solution="living-benefits"><span class="ptitle">Living benefits</span><span class="plus">View</span></button></article>
+</div></div></section>
 
 <section class="sec quote" id="quote">
   <div class="wrap">
@@ -732,6 +650,88 @@ body.modal-open{overflow:hidden;}
   </div>
 </section>
 
+<section class="partners" id="partners">
+  <div class="partners-in rv">
+    <div class="partners-head">
+      <div>
+        <span class="eyebrow">Trusted Insurance Carriers</span>
+        <h2>Carrier partners clients can explore directly.</h2>
+      </div>
+      <p>Each tile below represents a carrier partner and opens that carrier’s own website when clicked, so visitors can learn more directly.</p>
+    </div>
+    <div class="partner-marquee" aria-label="Trusted insurance carrier partners">
+      <div class="partner-track" id="partnerTrack">
+        <div class="partner-card partner-logo-card">
+          <a class="partner-logo-link" href="https://www.nationallife.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit National Life Group"><img class="partner-logo" src="NLG.png" alt="National Life Group" loading="lazy"></a>
+          <span>National Life Group</span>
+          <a class="partner-card-link" href="https://www.nationallife.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
+        </div>
+        <div class="partner-card partner-logo-card">
+          <a class="partner-logo-link" href="https://www.assurity.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Assurity"><img class="partner-logo" src="Assurity.gif" alt="Assurity" loading="lazy"></a>
+          <span>Assurity</span>
+          <a class="partner-card-link" href="https://www.assurity.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
+        </div>
+        <div class="partner-card partner-logo-card">
+          <a class="partner-logo-link" href="https://www.mutualofomaha.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Mutual of Omaha"><img class="partner-logo" src="MOO.png" alt="Mutual of Omaha" loading="lazy"></a>
+          <span>Mutual of Omaha</span>
+          <a class="partner-card-link" href="https://www.mutualofomaha.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
+        </div>
+        <div class="partner-card partner-logo-card">
+          <a class="partner-logo-link" href="https://annexus.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Annexus"><img class="partner-logo" src="1.png" alt="Annexus" loading="lazy"></a>
+          <span>Annexus</span>
+          <a class="partner-card-link" href="https://annexus.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
+        </div>
+        <div class="partner-card partner-logo-card">
+          <a class="partner-logo-link" href="https://www.guardianlife.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Guardian Life"><img class="partner-logo" src="GuardianLife.png" alt="Guardian Life" loading="lazy"></a>
+          <span>Guardian Life</span>
+          <a class="partner-card-link" href="https://www.guardianlife.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
+        </div>
+        <div class="partner-card partner-logo-card transamerica-card">
+          <a class="partner-logo-link" href="https://www.transamerica.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Transamerica"><img class="partner-logo" src="new-transamerica-logo.png" alt="Transamerica" loading="lazy"></a>
+          <span class="transamerica-name">Transamerica</span>
+          <a class="partner-card-link" href="https://www.transamerica.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
+        </div>
+        <div class="partner-card partner-logo-card">
+          <a class="partner-logo-link" href="https://www.allianzlife.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Allianz"><img class="partner-logo" src="3.png" alt="Allianz" loading="lazy"></a>
+          <span>Allianz</span>
+          <a class="partner-card-link" href="https://www.allianzlife.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
+        </div>
+        <div class="partner-card partner-logo-card">
+          <a class="partner-logo-link" href="https://www.prudential.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Prudential"><img class="partner-logo" src="Prudential.png" alt="Prudential" loading="lazy"></a>
+          <span>Prudential</span>
+          <a class="partner-card-link" href="https://www.prudential.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
+        </div>
+        <div class="partner-card partner-logo-card">
+          <a class="partner-logo-link" href="https://www.massmutual.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit MassMutual"><img class="partner-logo" src="MassMutual.png" alt="MassMutual" loading="lazy"></a>
+          <span>MassMutual</span>
+          <a class="partner-card-link" href="https://www.massmutual.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
+        </div>
+        <div class="partner-card partner-logo-card">
+          <a class="partner-logo-link" href="https://www.nationwide.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Nationwide"><img class="partner-logo" src="Nationwide.png" alt="Nationwide" loading="lazy"></a>
+          <span>Nationwide</span>
+          <a class="partner-card-link" href="https://www.nationwide.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
+        </div>
+        <div class="partner-card partner-logo-card">
+          <a class="partner-logo-link" href="https://www.fglife.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit F&G"><img class="partner-logo" src="Picture1.png" alt="F&G" loading="lazy"></a>
+          <span>F&amp;G</span>
+          <a class="partner-card-link" href="https://www.fglife.com/" target="_blank" rel="noopener noreferrer">Visit partner <span class="arr">↗</span></a>
+        </div>
+      </div>
+      <div class="partner-slider">
+        <div class="partner-slider-meta">
+          <span>Swipe to explore</span>
+          <span id="partnerSliderValue">0%</span>
+        </div>
+        <div class="partner-slider-controls">
+          <button id="partnerPrev" class="partner-arrow" type="button" aria-label="Scroll partner logos left">&#x2039;</button>
+          <input id="partnerSlider" type="range" min="0" max="100" value="0" aria-label="Carousel position">
+          <button id="partnerNext" class="partner-arrow" type="button" aria-label="Scroll partner logos right">&#x203A;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="sec calculator" id="calculator" aria-labelledby="calculator-title"><div class="wrap"><div class="calc-head rv"><div><p class="eyebrow">Financial independence calculator</p><h2 class="display" id="calculator-title">Give your future a working number.</h2></div><p>Estimate the investment balance and monthly saving pace that could support your desired retirement income. Change any assumption and the results update instantly.</p></div><div class="calc-shell rv"><form class="calc-form" id="fiForm"><div class="calc-fields"><div class="calc-field"><label for="desiredIncome">Desired annual retirement income</label><div class="calc-input"><span>$</span><input id="desiredIncome" type="number" min="0" step="1000" value="100000" inputmode="decimal"></div></div><div class="calc-field"><label for="currentSavings">Current retirement savings</label><div class="calc-input"><span>$</span><input id="currentSavings" type="number" min="0" step="1000" value="50000" inputmode="decimal"></div></div><div class="calc-field"><label for="monthlySavings">Current monthly savings</label><div class="calc-input"><span>$</span><input id="monthlySavings" type="number" min="0" step="50" value="1000" inputmode="decimal"></div></div><div class="calc-field"><label for="annualReturn">Estimated annual return</label><div class="calc-input suffix"><input id="annualReturn" type="number" min="0" max="15" step="0.1" value="7" inputmode="decimal"><span>%</span></div></div><div class="calc-field"><label for="currentAge">Current age</label><div class="calc-input"><input id="currentAge" type="number" min="18" max="89" step="1" value="40" inputmode="numeric"></div></div><div class="calc-field"><label for="retirementAge">Target retirement age</label><div class="calc-input"><input id="retirementAge" type="number" min="19" max="90" step="1" value="65" inputmode="numeric"></div></div><div class="calc-field"><label for="socialSecurity">Expected monthly Social Security</label><div class="calc-input"><span>$</span><input id="socialSecurity" type="number" min="0" step="100" value="2000" inputmode="decimal"></div></div><div class="calc-field"><label for="pensionIncome">Monthly pension or other income</label><div class="calc-input"><span>$</span><input id="pensionIncome" type="number" min="0" step="100" value="0" inputmode="decimal"></div></div><label class="calc-check"><input id="adjustInflation" type="checkbox"><span>Adjust the income target for estimated inflation of 2.5% per year until retirement.</span></label></div></form><aside class="calc-results" aria-live="polite"><p class="result-kicker">Your planning snapshot</p><div class="result-card"><span>Estimated financial independence number</span><strong id="fiNumber">$0</strong></div><div class="result-card"><span>Additional monthly savings estimated</span><strong id="extraMonthly">$0</strong></div><div class="result-card"><span>Projected progress at retirement</span><strong id="progressPercent">0%</strong><div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div></div><ul class="plan-list" id="planList"></ul><a class="btn btn-brass" href="https://calendly.com/lhernandez55-inc/business-opportunity" target="_blank" rel="noopener">Talk through the numbers</a><button class="btn btn-ghost-em" type="button" id="sendPlanBtn">Send my plan to Luis</button><form id="planForm" class="lead-form" hidden><p class="lead-title">Where should Luis send your plan?</p><div class="form-grid"><div class="form-group"><label for="planFirst">First name</label><input id="planFirst" type="text" autocomplete="given-name" required></div><div class="form-group"><label for="planLast">Last name</label><input id="planLast" type="text" autocomplete="family-name" required></div><div class="form-group"><label for="planPhone">Phone number</label><input id="planPhone" type="tel" autocomplete="tel" required placeholder="(210) 555-0123"></div><div class="form-group"><label for="planEmail">Email</label><input id="planEmail" type="email" autocomplete="email" required placeholder="you@example.com"></div></div><input id="planWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;"><p class="lead-consent">By sending, you agree to be contacted by Luis Hernandez about your plan by phone, text, or email. Your details are shared with Luis only.</p><div class="quote-actions"><button class="btn btn-brass" type="submit" id="planSubmit">Send my plan</button></div><p class="lead-status" id="planStatus" role="status" aria-live="polite"></p></form><p class="calc-disclaimer">Educational estimate only—not financial, investment, tax, or legal advice. The calculation uses a 4% planning withdrawal assumption and does not account for taxes, fees, market volatility, benefit changes, or every personal circumstance. Returns and retirement income are not guaranteed.</p></aside></div></div></section>
 
 <section class="sec why" id="why">
@@ -743,12 +743,12 @@ body.modal-open{overflow:hidden;}
         <div class="why-photo"><img src="73B178F2-BF9B-4DB4-940F-FDE9E2771477_1_102_o.jpeg" alt="A calm professional moment"></div>
       </div>
       <div class="why-list">
-        <div class="why-item rv"><span class="mk">/01</span><div><h3>Clear planning</h3><p>I break complex financial decisions down into plain language so clients and partners make confident choices.</p></div></div>
-        <div class="why-item rv"><span class="mk">/02</span><div><h3>Secure partnership</h3><p>With Experior’s carrier access and local advice, I help families feel protected and referral partners feel supported.</p></div></div>
-        <div class="why-item rv"><span class="mk">/03</span><div><h3>Business owner support</h3><p>From protection to succession planning, I help business owners think beyond today and build a stronger tomorrow.</p></div></div>
-        <div class="why-item rv"><span class="mk">/04</span><div><h3>Partner-first service</h3><p>I work closely with referral partners so every client receives responsive underwriting, dependable communication, and trusted follow-through.</p></div></div>
-        <div class="why-item rv"><span class="mk">/05</span><div><h3>Honest, quick follow-through</h3><p>Clients and referral partners get the answers they need — fast, transparent, and without the usual insurance friction.</p></div></div>
-        <div class="why-item rv"><span class="mk">/06</span><div><h3>Long-term security</h3><p>My work is designed to support clients and partners over time — not just at the point of sale.</p></div></div>
+        <div class="why-item rv"><div><h3>Clear planning</h3><p>I break complex financial decisions down into plain language so clients and partners make confident choices.</p></div></div>
+        <div class="why-item rv"><div><h3>Secure partnership</h3><p>With Experior’s carrier access and local advice, I help families feel protected and referral partners feel supported.</p></div></div>
+        <div class="why-item rv"><div><h3>Business owner support</h3><p>From protection to succession planning, I help business owners think beyond today and build a stronger tomorrow.</p></div></div>
+        <div class="why-item rv"><div><h3>Partner-first service</h3><p>I work closely with referral partners so every client receives responsive underwriting, dependable communication, and trusted follow-through.</p></div></div>
+        <div class="why-item rv"><div><h3>Honest, quick follow-through</h3><p>Clients and referral partners get the answers they need — fast, transparent, and without the usual insurance friction.</p></div></div>
+        <div class="why-item rv"><div><h3>Long-term security</h3><p>My work is designed to support clients and partners over time — not just at the point of sale.</p></div></div>
       </div>
     </div>
   </div>
@@ -757,7 +757,7 @@ body.modal-open{overflow:hidden;}
 <section class="sec faq" id="work-with-us">
   <div class="wrap">
     <div class="shead rv">
-      <span class="eyebrow">Work With Us</span>
+      <span class="eyebrow">Work With Us FAQ</span>
       <h2>Know exactly what you are <em>stepping into.</em></h2>
       <p>Clear answers about ownership, costs, training, compensation, and the path to building your business with Experior Financial Group.</p>
     </div>
@@ -768,14 +768,14 @@ body.modal-open{overflow:hidden;}
       <details><summary>Commission-only sounds scary.</summary><div><p>Commission can sound intimidating when you're used to a guaranteed paycheck, but it also removes the ceiling on your earning potential. That's why many of our agents start part-time, developing their skills and building an additional income stream without leaving their current jobs. We provide the training, mentorship, and tools to help you succeed at your own pace.</p></div></details>
       <details><summary>What about chargebacks?</summary><div><p><strong>Chargebacks are real—and manageable.</strong> If a client cancels a policy early, the carrier generally holds the unearned amount out of your next commission. The real answer is clean business: sell only to people who genuinely want and need coverage. That is why Experior’s persistency sits around <strong>96%</strong>.</p></div></details>
       <details><summary>I am not licensed yet.</summary><div><p>Most of our people were not. You can <strong>start while you study</strong>; we walk you through exam prep, fingerprinting, and contracting through a six-stage portal.</p></div></details>
-      <details><summary>Is this cold calling or door knocking?</summary><div><p><strong>Usually, struggling comes down to the system or the effort.</strong> When agents do not produce, it is typically a system problem or a lack of effort. We have great systems and leaders who help get agents trained to close deals.</p></div></details>
+      <details><summary>Is this cold calling or door knocking?</summary><div><p><strong>Neither.</strong> We work warm market leads and warm market referrals. We also have lead vendors with qualified buyers looking for coverage, and we help you develop marketing strategies to create your own market.</p></div></details>
       <details><summary>Can I do this part-time?</summary><div><p><strong>Yes.</strong> Many people start part-time while in school or working another job, building on the local or virtual team while they create a transition plan. The goal is ownership and financial freedom, so the plan is to go full-time when ready.</p></div></details>
       <details><summary>I am not in San Antonio.</summary><div><p>No problem. We are a <strong>100% virtual operation licensed in all 50 states</strong>. HQ is in San Antonio; the opportunity is not zip-code locked.</p></div></details>
       <details><summary>I have tried sales before and it did not work.</summary><div><p>Usually that is a <strong>system problem, not a you problem</strong>. Cold calling with no support breaks most people. Inbound leads, daily training, and a team holding the standard is a different game.</p></div></details>
     </div>
     <div class="faq-cta rv">
       <a class="btn btn-brass" href="https://calendly.com/lhernandez55-inc/business-opportunity" target="_blank" rel="noopener">Book a business overview</a>
-      <a class="btn btn-ghost-em" href="https://docs.google.com/forms/d/e/1FAIpQLSdfvr2W4Eg33lyhfXd9vJL7_Bm6iysYSS-93VV3ZzYoHyNUog/viewform" target="_blank" rel="noopener">Join the team</a>
+      <a class="btn btn-ghost-em" href="https://docs.google.com/forms/d/e/1FAIpQLSeQQeQ25bUc3iG7qKGiREv_mHcuT02uLqSxtI8nYWXkkFYGLg/viewform?usp=publish-editor" target="_blank" rel="noopener">Join the team</a>
     </div>
     <p class="faq-note">Agent opportunities are 1099 independent-contractor, commission-only roles. There is no salary or guaranteed income, and results vary with individual effort, skill, and market conditions.</p>
   </div>
@@ -787,7 +787,7 @@ body.modal-open{overflow:hidden;}
       <div class="foot-brand"><b>Experior Financial Group</b><small>San Antonio · Texas</small><p>Building financial foundations for families to empower them today and leave a legacy for tomorrow.</p></div>
     </div>
     <div class="foot-contact-row">
-      <a class="foot-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSdfvr2W4Eg33lyhfXd9vJL7_Bm6iysYSS-93VV3ZzYoHyNUog/viewform" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span>Join the team</span></a>
+      <a class="foot-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSeQQeQ25bUc3iG7qKGiREv_mHcuT02uLqSxtI8nYWXkkFYGLg/viewform?usp=publish-editor" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span>Join the team</span></a>
       <a class="foot-contact" href="https://www.instagram.com/luis_hernandezsatx" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow on Instagram</span></a>
       <a class="foot-contact" href="tel:2104395309" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5h4l2 4-2 2a15 15 0 006 6l2-2 4 2v4a2 2 0 01-2 2h-1C8 21 3 16 3 9V8a2 2 0 012-2h1z"/></svg><span>210-439-5309</span></a>
       <a class="foot-contact" href="https://usa.experiorfinancial.com/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.300 6.300-3.800 9c-2.500-2.700-3.800-5.700-3.800-9S9.500 5.700 12 3z"/></svg><span>Experior Financial Group</span></a>
