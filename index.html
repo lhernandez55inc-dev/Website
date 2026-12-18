@@ -372,6 +372,19 @@ body.modal-open{overflow:hidden;}
 .modal-close:hover{border-color:var(--victory-gold);color:var(--victory-gold);}
 .stat-card:hover{transform:translateY(-3px);border-color:rgba(198,154,53,.5);}
 }
+.apply-modal{width:min(720px,calc(100vw - 24px));max-height:92vh;overflow:auto;padding:0;border:1px solid rgba(198,154,53,.45);border-radius:16px;background:#213c50;color:var(--steel-chrome);box-shadow:0 30px 80px rgba(0,0,0,.55);}
+.apply-modal::backdrop{background:rgba(10,20,28,.78);backdrop-filter:blur(3px);}
+.apply-form{position:relative;padding:40px 40px 30px;display:flex;flex-direction:column;gap:18px;}
+.apply-form h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1;color:var(--white-head);text-transform:uppercase;letter-spacing:.01em;}
+.apply-sub{color:var(--steel-chrome);}
+.apply-close{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:8px;border:1px solid var(--onyx);background:transparent;color:var(--white-head);font-size:1.5rem;line-height:1;cursor:pointer;}
+.apply-close:hover{border-color:var(--victory-gold);color:var(--victory-gold);}
+.apply-form .form-group textarea{background:#1e3849;color:var(--white-head);border:1px solid var(--onyx);padding:14px 16px;font:inherit;border-radius:8px;resize:vertical;}
+.apply-form .form-group input:focus,.apply-form .form-group select:focus,.apply-form .form-group textarea:focus{outline:none;border-color:var(--victory-gold);}
+.apply-submit{width:100%;justify-content:center;margin-top:6px;}
+.apply-status{min-height:1.2em;text-align:center;color:var(--victory-gold);font-size:.92rem;}
+.apply-consent{text-align:center;font-size:.72rem;opacity:.7;}
+@media(max-width:600px){.apply-form{padding:28px 20px 22px;}.apply-modal .form-grid{grid-template-columns:1fr;}.apply-modal .form-span-2{grid-column:auto;}}
 </style>
 </head>
 <body>
@@ -446,7 +459,7 @@ body.modal-open{overflow:hidden;}
         <p class="luis-bio">As a 12-year Army veteran who completed five combat tours, I bring discipline, focus, and a mission-first commitment to every relationship. I approach the families we serve, the businesses we protect, and the professionals we develop with the same respect, preparation, and reliability I brought to military service.</p>
         <p class="luis-bio">Whether you’re protecting your family, preparing for a business transition, seeking a trusted referral partner, or looking for the leadership and mentorship to build something of your own, I’d be honored to connect.</p>
         <div class="luis-contacts">
-          <a class="lc" href="https://docs.google.com/forms/d/e/1FAIpQLSeQQeQ25bUc3iG7qKGiREv_mHcuT02uLqSxtI8nYWXkkFYGLg/viewform?usp=publish-editor" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span>Join the team</span><span class="arr" style="margin-left:auto;font-family:'Spline Sans Mono',monospace;font-size:.8rem;opacity:.5;">↗</span></a>
+          <a class="lc" href="https://docs.google.com/forms/d/e/1FAIpQLSeQQeQ25bUc3iG7qKGiREv_mHcuT02uLqSxtI8nYWXkkFYGLg/viewform?usp=publish-editor" data-apply target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span>Join the team</span><span class="arr" style="margin-left:auto;font-family:'Spline Sans Mono',monospace;font-size:.8rem;opacity:.5;">↗</span></a>
           <a class="lc" href="https://www.instagram.com/luis_hernandezsatx" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow on Instagram</span><span class="arr" style="margin-left:auto;font-family:'Spline Sans Mono',monospace;font-size:.8rem;opacity:.5;">↗</span></a>
           <a class="lc" href="tel:2104395309" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5h4l2 4-2 2a15 15 0 006 6l2-2 4 2v4a2 2 0 01-2 2h-1C8 21 3 16 3 9V8a2 2 0 012-2h1z"/></svg><span>210-439-5309</span></a>
         </div>
@@ -778,11 +791,36 @@ body.modal-open{overflow:hidden;}
     </div>
     <div class="faq-cta rv">
       <a class="btn btn-brass" href="https://calendly.com/lhernandez55-inc/business-opportunity" target="_blank" rel="noopener">Book a business overview</a>
-      <a class="btn btn-ghost-em" href="https://docs.google.com/forms/d/e/1FAIpQLSeQQeQ25bUc3iG7qKGiREv_mHcuT02uLqSxtI8nYWXkkFYGLg/viewform?usp=publish-editor" target="_blank" rel="noopener">Join the team</a>
+      <a class="btn btn-ghost-em" href="https://docs.google.com/forms/d/e/1FAIpQLSeQQeQ25bUc3iG7qKGiREv_mHcuT02uLqSxtI8nYWXkkFYGLg/viewform?usp=publish-editor" data-apply target="_blank" rel="noopener">Join the team</a>
     </div>
     <p class="faq-note">Agent opportunities are 1099 independent-contractor, commission-only roles. There is no salary or guaranteed income, and results vary with individual effort, skill, and market conditions.</p>
   </div>
 </section>
+
+<dialog class="apply-modal" id="applyModal" aria-labelledby="applyTitle">
+  <form id="applyForm" class="apply-form" novalidate>
+    <button class="apply-close" type="button" id="applyClose" aria-label="Close application">&times;</button>
+    <span class="eyebrow">Join the team</span>
+    <h2 id="applyTitle">Application</h2>
+    <p class="apply-sub">We're looking for disciplined, coachable people ready to build something real.</p>
+    <div class="form-grid">
+      <div class="form-group"><label for="apFirst">First name *</label><input id="apFirst" type="text" autocomplete="given-name" required placeholder="Your first name"></div>
+      <div class="form-group"><label for="apLast">Last name *</label><input id="apLast" type="text" autocomplete="family-name" required placeholder="Your last name"></div>
+      <div class="form-group"><label for="apEmail">Email *</label><input id="apEmail" type="email" autocomplete="email" required placeholder="you@email.com"></div>
+      <div class="form-group"><label for="apPhone">Phone *</label><input id="apPhone" type="tel" autocomplete="tel" required placeholder="(555) 000-0000"></div>
+      <div class="form-group"><label for="apState">State *</label><select id="apState" required><option value="">Select your state</option><option value="Alabama">Alabama</option><option value="Alaska">Alaska</option><option value="Arizona">Arizona</option><option value="Arkansas">Arkansas</option><option value="California">California</option><option value="Colorado">Colorado</option><option value="Connecticut">Connecticut</option><option value="Delaware">Delaware</option><option value="Florida">Florida</option><option value="Georgia">Georgia</option><option value="Hawaii">Hawaii</option><option value="Idaho">Idaho</option><option value="Illinois">Illinois</option><option value="Indiana">Indiana</option><option value="Iowa">Iowa</option><option value="Kansas">Kansas</option><option value="Kentucky">Kentucky</option><option value="Louisiana">Louisiana</option><option value="Maine">Maine</option><option value="Maryland">Maryland</option><option value="Massachusetts">Massachusetts</option><option value="Michigan">Michigan</option><option value="Minnesota">Minnesota</option><option value="Mississippi">Mississippi</option><option value="Missouri">Missouri</option><option value="Montana">Montana</option><option value="Nebraska">Nebraska</option><option value="Nevada">Nevada</option><option value="New Hampshire">New Hampshire</option><option value="New Jersey">New Jersey</option><option value="New Mexico">New Mexico</option><option value="New York">New York</option><option value="North Carolina">North Carolina</option><option value="North Dakota">North Dakota</option><option value="Ohio">Ohio</option><option value="Oklahoma">Oklahoma</option><option value="Oregon">Oregon</option><option value="Pennsylvania">Pennsylvania</option><option value="Rhode Island">Rhode Island</option><option value="South Carolina">South Carolina</option><option value="South Dakota">South Dakota</option><option value="Tennessee">Tennessee</option><option value="Texas">Texas</option><option value="Utah">Utah</option><option value="Vermont">Vermont</option><option value="Virginia">Virginia</option><option value="Washington">Washington</option><option value="West Virginia">West Virginia</option><option value="Wisconsin">Wisconsin</option><option value="Wyoming">Wyoming</option></select></div>
+      <div class="form-group"><label for="apAge">Age range *</label><select id="apAge" required><option value="">Select</option><option value="18–24">18–24</option><option value="25–34">25–34</option><option value="35–44">35–44</option><option value="45–54">45–54</option><option value="55+">55+</option></select></div>
+      <div class="form-group form-span-2"><label for="apLicensed">Are you currently licensed to sell life insurance? *</label><select id="apLicensed" required><option value="">Select</option><option value="Yes">Yes</option><option value="No">No</option><option value="In progress">In progress</option></select></div>
+      <div class="form-group form-span-2"><label for="apInsta">Instagram handle (optional)</label><input id="apInsta" type="text" autocomplete="off" placeholder="@yourhandle"></div>
+      <div class="form-group form-span-2"><label for="apWhy">Why do you want to join? *</label><textarea id="apWhy" rows="4" required placeholder="Tell us what drives you. What are you building toward? Why now?"></textarea></div>
+      <div class="form-group form-span-2"><label for="apHeard">How did you hear about us? *</label><select id="apHeard" required><option value="">Select</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="TikTok">TikTok</option><option value="Referred by an agent">Referred by an agent</option><option value="Friend or family">Friend or family</option><option value="Other">Other</option></select></div>
+    </div>
+    <input id="apWebsite" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">
+    <button class="btn btn-brass apply-submit" type="submit" id="apSubmit">Submit application</button>
+    <p class="apply-status" id="apStatus" role="status" aria-live="polite"></p>
+    <p class="apply-consent">By submitting, you agree that we may contact you about this opportunity.</p>
+  </form>
+</dialog>
 
 <footer>
   <div class="foot-in">
@@ -790,7 +828,7 @@ body.modal-open{overflow:hidden;}
       <div class="foot-brand"><b>Experior Financial Group</b><small>San Antonio · Texas</small><p>Building financial foundations for families to empower them today and leave a legacy for tomorrow.</p></div>
     </div>
     <div class="foot-contact-row">
-      <a class="foot-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSeQQeQ25bUc3iG7qKGiREv_mHcuT02uLqSxtI8nYWXkkFYGLg/viewform?usp=publish-editor" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span>Join the team</span></a>
+      <a class="foot-contact" href="https://docs.google.com/forms/d/e/1FAIpQLSeQQeQ25bUc3iG7qKGiREv_mHcuT02uLqSxtI8nYWXkkFYGLg/viewform?usp=publish-editor" data-apply target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4 12.5-12.5z"/></svg><span>Join the team</span></a>
       <a class="foot-contact" href="https://www.instagram.com/luis_hernandezsatx" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Follow on Instagram</span></a>
       <a class="foot-contact" href="tel:2104395309" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5h4l2 4-2 2a15 15 0 006 6l2-2 4 2v4a2 2 0 01-2 2h-1C8 21 3 16 3 9V8a2 2 0 012-2h1z"/></svg><span>210-439-5309</span></a>
       <a class="foot-contact" href="https://usa.experiorfinancial.com/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.300 6.300-3.800 9c-2.500-2.700-3.800-5.700-3.800-9S9.500 5.700 12 3z"/></svg><span>Experior Financial Group</span></a>
@@ -939,7 +977,7 @@ body.modal-open{overflow:hidden;}
     getQuoteBtn.addEventListener('click',calculateQuote);
 
     // Paste the Google Apps Script web app URL here (see google-apps-script.gs).
-    const QUOTE_ENDPOINT='https://script.google.com/macros/s/AKfycbwPUka8UXJ5Ts8fVg3JJEqJdIkEPY8C4u6Xr1fcP1eZB2jhvvvp951qP90LlU-F-P2HKg/exec';
+    const QUOTE_ENDPOINT='https://script.google.com/macros/s/AKfycbyPwWNPptgfU0SPSGwHNskm-8OoffHtPcp3aGRF-1bG8eDiwwD_TvXi4OuHdty_SDQudQ/exec';
     const quoteFirstName=document.getElementById('quoteFirstName');
     const quoteLastName=document.getElementById('quoteLastName');
     const leadForm=document.getElementById('leadForm');
@@ -993,7 +1031,7 @@ const fiInputs=[...document.querySelectorAll('#fiForm input')],money=new Intl.Nu
 </script>
 <script>
 (function(){
-  const ENDPOINT='https://script.google.com/macros/s/AKfycbwPUka8UXJ5Ts8fVg3JJEqJdIkEPY8C4u6Xr1fcP1eZB2jhvvvp951qP90LlU-F-P2HKg/exec';
+  const ENDPOINT='https://script.google.com/macros/s/AKfycbyPwWNPptgfU0SPSGwHNskm-8OoffHtPcp3aGRF-1bG8eDiwwD_TvXi4OuHdty_SDQudQ/exec';
   const $=id=>document.getElementById(id);
   const form=$('planForm'),status=$('planStatus'),submit=$('planSubmit');
   $('sendPlanBtn').addEventListener('click',()=>{form.hidden=false;form.scrollIntoView({behavior:'smooth',block:'nearest'});$('planFirst').focus();});
@@ -1016,6 +1054,42 @@ const fiInputs=[...document.querySelectorAll('#fiForm input')],money=new Intl.Nu
       await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
       status.textContent='Sent! Luis will reach out with your plan shortly.';
       form.reset();
+    }catch(err){
+      status.textContent='Something went wrong. Please call 210-439-5309.';
+    }finally{submit.disabled=false;}
+  });
+})();
+</script>
+<script>
+(function(){
+  const ENDPOINT='https://script.google.com/macros/s/AKfycbyPwWNPptgfU0SPSGwHNskm-8OoffHtPcp3aGRF-1bG8eDiwwD_TvXi4OuHdty_SDQudQ/exec';
+  const $=id=>document.getElementById(id);
+  const modal=$('applyModal'),form=$('applyForm'),status=$('apStatus'),submit=$('apSubmit');
+  document.querySelectorAll('[data-apply]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();status.textContent='';modal.showModal();document.body.classList.add('modal-open');
+  }));
+  const close=()=>modal.close();
+  $('applyClose').addEventListener('click',close);
+  modal.addEventListener('click',e=>{if(e.target===modal)close();});
+  modal.addEventListener('close',()=>document.body.classList.remove('modal-open'));
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    if($('apWebsite').value)return;
+    if(!form.checkValidity()){form.reportValidity();return;}
+    const payload={
+      formType:'prospect',
+      firstName:$('apFirst').value.trim(),lastName:$('apLast').value.trim(),
+      email:$('apEmail').value.trim(),phone:$('apPhone').value.trim(),
+      state:$('apState').value,ageRange:$('apAge').value,licensed:$('apLicensed').value,
+      instagram:$('apInsta').value.trim(),whyJoin:$('apWhy').value.trim(),howHeard:$('apHeard').value,
+      page:location.href
+    };
+    submit.disabled=true;status.textContent='Sending...';
+    try{
+      await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+      status.textContent='Application sent! We will be in touch shortly.';
+      form.reset();
+      setTimeout(()=>{if(modal.open)close();},2500);
     }catch(err){
       status.textContent='Something went wrong. Please call 210-439-5309.';
     }finally{submit.disabled=false;}
